@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAFAFA">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" style="@style/Noyaku.Toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize" app:title="@string/home_title" />
+
+    <TextView
+        android:id="@+id/dataDate" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/primary_dark" android:textColor="#FFFFFF"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="6dp" android:paddingBottom="8dp"
+        android:textSize="15sp" android:textStyle="bold" android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/disclaimer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/disclaimer_bg" android:textColor="@color/disclaimer_fg"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textSize="12sp" android:text="@string/disclaimer" />
+
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/vegButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="88dp" android:textSize="20sp" android:text="@string/search_by_veg"
+                android:insetTop="0dp" android:insetBottom="0dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:layout_marginBottom="20dp"
+                android:text="@string/search_by_veg_sub" android:textSize="13sp" android:textColor="@color/muted"
+                android:gravity="center_horizontal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/detailButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="88dp" android:textSize="20sp" android:text="@string/search_detail"
+                android:insetTop="0dp" android:insetBottom="0dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:layout_marginBottom="32dp"
+                android:text="@string/search_detail_sub" android:textSize="13sp" android:textColor="@color/muted"
+                android:gravity="center_horizontal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dataButton"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/menu_data" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/aboutButton"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/menu_about" android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

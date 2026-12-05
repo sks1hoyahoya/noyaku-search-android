@@ -1,0 +1,44 @@
+# Gradle / IDE
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+*.ap_
+
+# 同梱DB（FAMICデータから生成。リポジトリには入れない）
+app/src/main/assets/noyaku.db
+app/src/test/resources/app_rows.tsv
+
+# 署名鍵とパスワード（絶対にコミットしない）
+signing/*.keystore
+signing/*.jks
+signing/keystore.properties
+*.keystore
+*.jks
+
+# Python
+**/__pycache__/
+*.py[cod]
+
+# FAMIC 原データ（再配信の許可前のためリポジトリに含めない）
+data-src/famic/*.zip
+data-src/famic/*.csv
+data-src/famic/*.htm
+data-src/famic/*.html
+
+# FAMIC由来の作物別ダンプ（許可前のため含めない）
+docs/crop_reports/
+docs/crop_report_*.txt
+docs/crop_report_*.md
+
+# 第三者文献の原本（PDFと抽出テキスト）。再生成には不要（CSVを使う）
+data-src/traits/*.pdf
+data-src/traits/*.txt
+
+# 調査用の未整理スクショ
+screenshots-investigate-t27u/

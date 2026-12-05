@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAFAFA">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" style="@style/Noyaku.Toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize"
+        app:title="@string/guide_title" />
+    <TextView
+        android:id="@+id/disclaimer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/disclaimer_bg" android:textColor="@color/disclaimer_fg"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textSize="12sp" android:text="@string/disclaimer" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingEnd="8dp">
+        <TextView android:id="@+id/crumb" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:paddingStart="12dp" android:paddingEnd="8dp" android:paddingTop="8dp"
+            android:textSize="13sp" android:textColor="@color/primary_dark" android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detailBtn" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content" android:layout_height="40dp" android:minHeight="0dp" android:minWidth="0dp"
+            android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="10dp" android:paddingEnd="12dp"
+            android:text="@string/detail_search" android:textSize="13sp"
+            app:icon="@drawable/ic_search" app:iconTint="@color/primary_dark" app:iconSize="18dp" app:iconPadding="4dp"
+            android:textColor="@color/primary_dark" app:strokeColor="@color/primary_dark" />
+    </LinearLayout>
+    <TextView android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="2dp" android:paddingBottom="8dp"
+        android:textSize="13sp" android:textColor="#424242" />
+    <LinearLayout android:id="@+id/sortBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="4dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="並び" android:textSize="14sp" />
+        <Spinner android:id="@+id/sortSpinner" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/racButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="40dp" android:minWidth="0dp"
+                android:maxWidth="190dp" android:maxLines="1" android:ellipsize="end" android:textSize="12sp"
+                android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="10dp" android:paddingEnd="10dp"
+                android:layout_marginStart="6dp" android:text="RAC絞り込み" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false"
+            android:background="#FFFFFF" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone" />
+        <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone" android:textColor="@color/muted" android:text="該当する登録はありません" />
+    </FrameLayout>
+</LinearLayout>

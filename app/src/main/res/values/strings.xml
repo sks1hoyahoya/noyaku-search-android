@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">農薬検索</string>
+    <string name="disclaimer">本アプリは参考情報です。実際の使用にあたっては必ずラベルを確認し、必要に応じて指導機関にご相談ください。</string>
+    <string name="famic_attribution_title">出典・免責（FAMIC）</string>
+    <string name="famic_attribution">本アプリが提供する農薬登録情報は、独立行政法人農林水産消費安全技術センター（FAMIC）ホームページの「農薬登録情報ダウンロード」から取得したデータを、当方が複製・改変したものです。\n情報の正確性・完全性を保証するものではありません。実際の農薬使用にあたっては、必ず製品のラベルを確認してください。\n\n独立行政法人農林水産消費安全技術センターは、当方が本データを用いて行う一切の行為により生じた損害について、何ら責任を負うものではありません。</string>
+    <string name="menu_hierarchy">階層の確認</string>
+    <string name="menu_data">データ更新</string>
+    <string name="menu_about">このアプリについて</string>
+    <string name="crop">作物</string>
+    <string name="use">用途</string>
+    <string name="keyword_hint">農薬名・有効成分（空欄ですべて）</string>
+    <string name="pest_hint">病害虫・雑草名（空欄ですべて）</string>
+    <string name="show_shadowed">上位群の重複も表示</string>
+    <string name="search">検索</string>
+    <string name="guide_title">病気・害虫から探す</string>
+    <string name="open_guide">病気・害虫から探す（分類 → 作物 → 病気/害虫）</string>
+    <string name="menu_guide">病気・害虫から探す</string>
+    <string name="home_title">農薬検索</string>
+    <string name="search_by_veg">野菜から探す</string>
+    <string name="search_by_veg_sub">分類 → 作物 → 病気または害虫 → 農薬</string>
+    <string name="search_detail">詳しく探す</string>
+    <string name="search_detail_sub">作物名を選び、農薬名・病害虫名で絞り込む</string>
+    <string name="back_to_top">トップへ戻る</string>
+    <string name="sort_popular">よく使われる順</string>
+    <string name="sort_name">名前順</string>
+    <string name="sort_popular_hint">登録作物数の多い順（出荷量の公開データがないため）</string>
+    <string name="detail_search">詳しく探す</string>
+    <string name="show_all">全て表示</string>
+    <string name="show_all_title">この農薬の全登録</string>
+    <string name="view_sources">出典を見る</string>
+    <string name="sources_title">出典</string>
+    <string name="copy_name">農薬名をコピー</string>
+    <string name="copied">コピーしました</string>
+</resources>

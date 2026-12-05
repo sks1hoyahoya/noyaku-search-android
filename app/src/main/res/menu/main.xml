@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/menu_hierarchy" android:title="@string/menu_hierarchy" app:showAsAction="ifRoom" />
+    <item android:id="@+id/menu_guide" android:title="@string/menu_guide" app:showAsAction="never" />
+    <item android:id="@+id/menu_data" android:title="@string/menu_data" app:showAsAction="never" />
+    <item android:id="@+id/menu_about" android:title="@string/menu_about" app:showAsAction="never" />
+</menu>

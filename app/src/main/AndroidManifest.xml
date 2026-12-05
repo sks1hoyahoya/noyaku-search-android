@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 権限は一切使わない（インターネット・ストレージ・振動なし）。データ更新は Android 標準のファイル選択画面で受け渡す -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.Noyaku">
+
+        <activity android:name=".ui.HomeActivity" android:screenOrientation="portrait" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.MainActivity" android:screenOrientation="portrait" android:exported="false"
+            android:windowSoftInputMode="adjustNothing|stateHidden" />
+        <activity android:name=".ui.GuideActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.AllRowsActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.HierarchyActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.CropRowsActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.DataActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.AboutActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ui.SourcesActivity" android:screenOrientation="portrait" android:exported="false" />
+
+        <!-- 使わない外部公開の受け口は作らない（androidx の ProfileInstaller の受信機・起動処理を外す） -->
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove" />
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" tools:node="merge">
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

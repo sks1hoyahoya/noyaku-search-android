@@ -42,7 +42,8 @@ class DataActivity : BaseActivity() {
         status = label("", 14f).apply { setTextColor(ContextCompat.getColor(this@DataActivity, R.color.primary_dark)) }
 
         section("農薬登録データ（FAMIC）")
-        label(getString(R.string.famic_attribution), 12f)
+        label(getString(R.string.famic_attribution_title), 15f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        label(getString(R.string.famic_attribution), 14f)
         label("FAMIC の「農薬登録情報ダウンロード（CSVファイル）」ページ（https://www.acis.famic.go.jp/ddata/index2.htm）から、パソコンやスマホのブラウザで 3 つの ZIP（登録基本部・登録適用部一・登録適用部二）をダウンロードし、下のボタンで 3 つまとめて選んでください。ZIP のままでも、展開した CSV でも取り込めます。\n取り込みが最後まで成功したときだけ新しいデータに切り替わります（失敗したら今のデータのまま）。このアプリ自体は通信しません。", 12f)
         button("FAMIC の CSV / ZIP を取り込む") { pick(REQ_FAMIC, multiple = true) }
 

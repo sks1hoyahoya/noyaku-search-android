@@ -174,9 +174,12 @@ class GuideActivity : BaseActivity() {
             "豆類" -> "\n未成熟で収穫するもの（えだまめ等）と種実（だいず等）は農薬登録では別の作物群です。"
             else -> ""
         }
-        setChoices("作物を選んでください。下の行は農薬登録上の作物群（この群の登録も含めて探します）。$note", crops.map { n ->
+        val hasGroup = crops.any { h.isGroup(it.name) }
+        val groupNote = if (hasGroup) "\n「（作物群）」の品目は、その群全体に使える登録（群そのものと上位の群の登録）だけを表示します。こまつな・みずななど個別の作物にだけ登録された農薬は含めません（個別の品目を選んでください）。" else ""
+        setChoices("作物を選んでください。下の行は農薬登録上の作物群（この群の登録も含めて探します）。$note$groupNote", crops.map { n ->
             val groups = h.ancestors(n.name).map { it.first.name }
-            ChoiceAdapter.Item(n.name, groups.joinToString(" ・ "), "") { crop = n; rows = emptyList(); render() }
+            val sub = groups.joinToString(" ・ ") + if (h.isGroup(n.name)) "\n（作物群）群全体に使える登録だけを表示" else ""
+            ChoiceAdapter.Item(n.name, sub, "") { crop = n; rows = emptyList(); render() }
         })
     }
 

@@ -42,7 +42,7 @@ class NewCropsTest {
         val cats = h.categories
         assertEquals(listOf("果菜類", "葉茎菜類", "根菜類", "豆類"), cats.keys.toList())
         for ((_, crops) in cats) {
-            assertTrue(crops.size in 8..12)
+            assertTrue(crops.size in 8..40)   // v0.5.3 で品目を追加（葉茎菜類 31）
             for (c in crops) assertTrue(c.name, h.selfAndAncestors(c.name).any { it.first.name == "野菜類" })
         }
     }

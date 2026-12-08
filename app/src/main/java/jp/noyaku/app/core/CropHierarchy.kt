@@ -67,6 +67,32 @@ class CropHierarchy(nodes: List<CropNode>) {
         return dist.values.sortedBy { it.second }
     }
 
+    private val children: Map<String, List<CropNode>> by lazy {
+        val m = HashMap<String, MutableList<CropNode>>()
+        for (n in nodes) for (p in n.parents) {
+            val pn = resolve(p) ?: continue
+            m.getOrPut(pn.name) { ArrayList() }.add(n)
+        }
+        m
+    }
+
+    /** 下位の作物・群（自分は含まない）。 */
+    fun descendants(name: String): List<CropNode> {
+        val start = resolve(name) ?: return emptyList()
+        val seen = LinkedHashMap<String, CropNode>()
+        val stack = ArrayDeque(children[start.name].orEmpty())
+        while (stack.isNotEmpty()) {
+            val n = stack.removeLast()
+            if (n.name == start.name || seen.containsKey(n.name)) continue
+            seen[n.name] = n
+            stack.addAll(children[n.name].orEmpty())
+        }
+        return seen.values.toList()
+    }
+
+    /** 下位の作物を持つ群か（画面で「群」として選べるようにした作物群）。 */
+    fun isGroup(name: String): Boolean = descendants(name).isNotEmpty()
+
     /** 自分と祖先（自分=距離0）。 */
     fun selfAndAncestors(name: String): List<Pair<CropNode, Int>> {
         val n = resolve(name) ?: return emptyList()

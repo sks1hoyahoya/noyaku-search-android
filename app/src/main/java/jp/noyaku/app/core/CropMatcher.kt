@@ -41,6 +41,8 @@ data class CropMatch(
  */
 class CropMatcher(private val hierarchy: CropHierarchy) {
 
+    private val descendantsOfTarget = HashMap<String, Set<String>>()
+
     private val reviewKeywords = listOf("作物", "野菜", "葉菜", "あぶらな", "つけな", "菜類")
 
     fun classify(cropName: String, targetName: String): CropMatch {
@@ -126,7 +128,16 @@ class CropMatcher(private val hierarchy: CropHierarchy) {
                 CropMatch.Kind.REVIEW -> return CropMatch(term.text, CropMatch.Kind.REVIEW, node, depth,
                     reason = "除外項目「${e.text}」を判定できない: ${c.reason}")
                 CropMatch.Kind.UNKNOWN -> unknown.add(e.text)
-                else -> {}
+                else -> {
+                    // 選んだ作物が群（下位の作物を持つ）で、除外リストにその下位の作物がある
+                    // （例: 群「非結球あぶらな科葉菜類」を選び「非結球あぶらな科葉菜類(こまつなを除く)」）
+                    // → 群全体には使えないので除外する。個別の作物を選んだときは今までどおり（下位は無いので変わらない）。
+                    val ex = if (e.opaque) null else (hierarchy.resolve(e.identity) ?: hierarchy.resolve(e.base))
+                    if (ex != null && ex.name in descendantsOfTarget.getOrPut(target.name) { hierarchy.descendants(target.name).map { it.name }.toHashSet() }) {
+                        return CropMatch(term.text, CropMatch.Kind.EXCLUDED, node, depth,
+                            reason = "除外リストに「${e.text}」（${target.name}の下位の作物）があるため、${target.name}全体には使えない")
+                    }
+                }
             }
         }
         val conds = term.conditions + term.conditionExclusions.map { "${it}を除く" }

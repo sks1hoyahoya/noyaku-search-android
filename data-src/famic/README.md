@@ -19,4 +19,4 @@
 python3 tools/build_data.py
 ```
 
-RACコード表の元ファイル（クロップライフジャパン）は `data-src/rac/` にあります。`build_data.py` はそれも読みます。
+RACコード表（`app/src/main/assets/rac_codes.csv`）はリポジトリに同梱しています。`build_data.py` は元の Excel が手元に無い場合、同梱の RACコード表をそのまま使います。

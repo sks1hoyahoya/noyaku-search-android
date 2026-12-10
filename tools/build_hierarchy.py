@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """作物階層マッピング表 (app/src/main/assets/crop_hierarchy.csv) を生成する。
 
+生成済みの crop_hierarchy.csv はリポジトリに同梱している。下の元データ（作物名表）はリポジトリに含めていないので、
+作り直すときだけ手元に置く（無ければ同梱の crop_hierarchy.csv をそのまま使う）。
+
 元データ:
   data-src/maff/jppn_appli.html … 日本植物防疫協会「農薬登録における適用作物名について（2024年4月1日 最終改正）」
       https://web1.jppn.ne.jp/docs_cgi/touroku/search/appli/appli.html
@@ -76,6 +79,12 @@ EXTRA_PARENTS = {
 EXTRA_ALIASES = {'こまつな': ['小松菜'], '非結球あぶらな科葉菜類': ['非結球アブラナ科葉菜類']}
 
 def main():
+    # 元の作物名表（data-src/maff/）はリポジトリに含めていない。無ければ、同梱済みの crop_hierarchy.csv をそのまま使う。
+    if not os.path.exists(SRC):
+        if os.path.exists(OUT):
+            print('hierarchy: 元の作物名表（data-src/maff/）が無いため、同梱済みの crop_hierarchy.csv をそのまま使います')
+            return
+        sys.exit('hierarchy: 元の作物名表（data-src/maff/）も crop_hierarchy.csv もありません')
     rows = list(csv.reader(open(SRC, encoding='utf-8'), delimiter='\t'))
     nodes = {}   # name -> dict(parents=[], aliases=[], note)
     order = []

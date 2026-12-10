@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""FAMIC 農薬登録情報（CSV版）と クロップライフジャパン RACコード表から、
-アプリ同梱用の SQLite DB（assets/noyaku.db）と RAC 表（assets/rac_codes.csv）を作る。
+"""FAMIC 農薬登録情報（CSV版）から、アプリ同梱用の SQLite DB（assets/noyaku.db）を作る。
+RAC 表（assets/rac_codes.csv）は同梱済み。元の Excel が data-src/rac/ にあるときだけ作り直す。
 
 DB のスキーマ・正規化はアプリ内の「データ更新」（FamicImporter.kt）と同じにしている。
 使い方: python3 tools/build_data.py
 """
 import csv, io, os, re, sqlite3, sys, unicodedata, zipfile, datetime
-import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAMIC_DIR = os.path.join(ROOT, 'data-src', 'famic')
@@ -92,6 +91,10 @@ def fill_product_stat(c):
 
 def build():
     basic, apps, files = read_inputs()
+    if not basic or not apps:
+        # FAMIC の原データ（data-src/famic/*.zip）が無いときは、既存の DB やテスト用ファイルを空にしない
+        sys.exit('FAMIC の ZIP（data-src/famic/）が見つからないため、DB は作りません。'
+                 'data-src/famic/README.md の手順で FAMIC から入手してください。')
     os.makedirs(ASSETS, exist_ok=True)
     dbp = os.path.join(ASSETS, 'noyaku.db')
     if os.path.exists(dbp):
@@ -162,6 +165,17 @@ def rac_code(v):
     return v
 
 def build_rac():
+    """RAC 表（assets/rac_codes.csv）を作り直す。
+    元の Excel（data-src/rac/）はリポジトリに含めていない。無ければ、同梱済みの rac_codes.csv をそのまま使う。"""
+    rac1 = os.path.join(RAC_DIR, 'mechanism_rac.xlsx')
+    rac2 = os.path.join(RAC_DIR, 'code_domestic_hrac_2026_Final.xlsx')
+    rac_csv = os.path.join(ASSETS, 'rac_codes.csv')
+    if not (os.path.exists(rac1) and os.path.exists(rac2)):
+        if os.path.exists(rac_csv):
+            print('rac: 元の Excel（data-src/rac/）が無いため、同梱済みの rac_codes.csv をそのまま使います')
+            return
+        sys.exit('rac: 元の Excel（data-src/rac/）も rac_codes.csv もありません')
+    import openpyxl
     out = {}
     wb = openpyxl.load_workbook(os.path.join(RAC_DIR, 'mechanism_rac.xlsx'), read_only=True, data_only=True)
     ws = wb.worksheets[1]

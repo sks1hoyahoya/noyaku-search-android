@@ -42,3 +42,7 @@ data-src/traits/*.txt
 
 # 調査用の未整理スクショ
 screenshots-investigate-t27u/
+
+# 第三者の元表（RAC 表・作物名表）。リポジトリには含めない（派生 CSV は app/src/main/assets/ に同梱）
+data-src/rac/
+data-src/maff/

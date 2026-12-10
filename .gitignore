@@ -25,13 +25,13 @@ signing/keystore.properties
 **/__pycache__/
 *.py[cod]
 
-# FAMIC 原データ（再配信の許可前のためリポジトリに含めない）
+# FAMIC 原データ（リポジトリには含めない。ビルド済み APK を GitHub Releases で配布する想定）
 data-src/famic/*.zip
 data-src/famic/*.csv
 data-src/famic/*.htm
 data-src/famic/*.html
 
-# FAMIC由来の作物別ダンプ（許可前のため含めない）
+# FAMIC由来の作物別ダンプ（リポジトリには含めない）
 docs/crop_reports/
 docs/crop_report_*.txt
 docs/crop_report_*.md
